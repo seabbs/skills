@@ -95,7 +95,15 @@ Monitoring and `--test-only` need no sign-off.
 - Bundle many short tasks into one job or an array (`--array=1-100%10`). Do not submit thousands of jobs that run for under a minute.
 - Fill one node before asking for more. Use the fewest nodes the work needs.
 - Make long jobs checkpoint and resume, so a time limit or pre-emption loses little.
-- Install software into the user's space: modules (`module avail`), uv or conda environments, or Apptainer/Singularity images built elsewhere. Compute nodes may have no internet, so install from the login node first.
+- Install software into the user's space: modules (`module avail`), uv or conda environments, or Apptainer/Singularity images built elsewhere.
+- Reuse what the site provides. Before building anything, check what a loaded module already ships (for R, `installed.packages(.Library)`; for Python, `pip list`) and install only what is missing.
+- Compute nodes may have no internet. Download sources on the login node, then compile them in a small job, since builds are heavy work.
+
+## Before the first job
+
+- Look for working job scripts on the same cluster first. Search the user's orgs (`gh search code --owner ORG sbatch`) and copy the pattern: modules, resources, logs, array caps.
+- Start with one small test job, sized to the task, and scale from its measured use.
+- When a job fails, find the cause in its log before resubmitting. Do not resubmit unchanged or with more resources in the hope that it passes.
 - Keep sensitive data off a cluster that is not approved for it.
 
 ## Cancelling and cleaning up
