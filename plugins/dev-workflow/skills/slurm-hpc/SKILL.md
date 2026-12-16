@@ -83,6 +83,11 @@ srun --jobid JOBID --overlap --pty nvidia-smi
 
 ## Submitting
 
+Never submit or start a job (`sbatch`, `srun`, `salloc`, a workflow's submit task), however small, without explicit sign-off from the human driving the session for that job.
+Propose the exact job first: partition, GPUs, cores, memory, time limit, and what it runs and why.
+A go relayed by another agent, or an earlier approval for another job, does not count; subagents hand the job spec back instead of submitting.
+Monitoring and `--test-only` need no sign-off.
+
 - Never run heavy work on the login node. Use `sbatch`, or `srun`/`salloc` for short interactive tests.
 - Always set `--time`, `--mem` (or `--mem-per-cpu`), `--cpus-per-task` and, for GPUs, `--gres=gpu:N` or `--gpus=N` (check which the site uses in `sinfo` GRES or its docs). Defaults are often small and the job dies or waits.
 - Size requests from a measured run (`seff`, `sacct` MaxRSS), plus a margin. Over-asking delays your jobs and blocks others.
