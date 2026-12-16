@@ -1,6 +1,6 @@
 ---
 name: taskfile-automation
-description: Expert guidance for using Task (taskfile.dev) automation tool to discover and execute project development commands
+description: Expert guidance for using Task (taskfile.dev) automation tool to discover and execute project development commands, and the global `task -g` tasks for common work across machines and repos (machine health, GPUs, HPC queues, GitHub, worktrees)
 ---
 
 # Task Automation System
@@ -17,6 +17,26 @@ Task provides:
 - **Documentation**: Built-in descriptions and help
 - **Automation**: Multi-step workflows (e.g., `task dev` combines testing and docs)
 - **Safety**: Interactive prompts for destructive operations
+
+## Repo Tasks and Global Tasks
+
+There are two places tasks live, and they hold different things.
+
+- **Repo Taskfiles** (`Taskfile.yml` in a project) hold everything specific to that project: build, test, docs, its workflow, its data.
+  Run them with `task <name>` from the repo.
+- **Global tasks** (`task -g <name>`, from any folder) hold common jobs that are the same everywhere: checking a machine, its GPUs and caches, a Slurm queue, PRs across GitHub, worktrees across `~/code`, SSH keys.
+  They come from the shared `seabbs/taskfiles` repo, included by a small local `~/Taskfile.yml`.
+
+Rules:
+
+- Before writing an ad hoc command for a common job, check `task -g --list`. Prefer `task -g box BOX=<host>` to a hand-written `ssh host 'uptime; free; nvidia-smi'`, and `task -g hpc` to hand-written `squeue` calls.
+- Never put project specifics in global tasks, and never copy a global task into a repo Taskfile.
+- Global tasks name no hosts or paths. Hosts and settings come from `~/.config/taskfiles/env` or the environment (`BOX_HOST`, `HPC_HOST`, `CODE_DIR`).
+  Pass one-off values on the command line, e.g. `task -g box:gpu BOX=gpu-box`.
+- A missing setting stops the task with a clear message (`requires`); set it in the env file rather than editing the task.
+- Tasks that delete or change things ask first (`prompt`). Use `--dry` to see what a task would run.
+- Interactive tools have their own routes: `task -g box:btop`, `box:nvtop`, `gh:dash`, `git:ui` (lazygit). Agents should use the plain read-only tasks instead, which print text.
+- A common job done by hand more than a couple of times is a candidate for a new global task: propose it to the user as a PR to `seabbs/taskfiles` rather than adding it locally.
 
 ## Task Discovery
 
