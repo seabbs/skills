@@ -10,13 +10,13 @@ Claude Code skills marketplace for research, development, and GitHub automation.
 | `lang-r` | 1 | R package development (devtools, testthat, roxygen2) |
 | `lang-julia` | 1 | Julia package development (SciML standards) |
 | `lang-stan` | 1 | Stan probabilistic programming (cmdstanr) |
-| `dev-workflow` | 15 | Commits, linting, testing, review, PRs, docs, coverage, deps, scaffolding, tasks, opening files in nvim |
+| `dev-workflow` | 16 | Commits, linting, testing, review, PRs, docs, coverage, deps, scaffolding, tasks, opening files in nvim, Slurm HPC |
 | `github-ops` | 7 | Dashboard, issue management, repo analysis, issue scanning |
 | `org-management` | 10 | CI health, deps, issues, maintenance, orchestration, releases, standards, monitoring |
 | `bot-automation` | 3 | Bot collaborator, task processing, daily summaries |
 | `productivity` | 7 | Code cleanup, Obsidian notes, tmux, UK news, weekly planning, project inventory |
 
-**Total: 47 skills across 9 plugins**
+**Total: 48 skills across 9 plugins**
 
 ## Installation
 
