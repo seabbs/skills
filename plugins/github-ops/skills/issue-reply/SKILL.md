@@ -17,6 +17,8 @@ Post a helpful reply to issue #$ARGUMENTS.
 ## Phase 3: Reply Drafting
 5. Draft a reply that directly addresses the last comment, is concise and actionable, includes code examples if relevant
 
+When seabbs directs the reply and gives a rough comment, start the body with a cleaned-up short version in italics as `*From Sam: ...*`, then the drafted reply below it. Keep their meaning and voice, fix typos and dictation noise, and do not add claims they did not make. Skip it if they gave no comment.
+
 ## Phase 4: Pre-flight Checks
 6. Check accuracy, clarity, no unintended commitments, appropriate @mentions
 

@@ -7,6 +7,8 @@ Issues follow `pr-description` (opener visible, detail collapsed). The opener co
 Markup, attribution and `--body-file` rules are as in that skill.
 
 ```markdown
+*From Sam: Plots in the Julia REPL pane are blank on Linux, so I asked for a shim.*
+
 Plots in the Julia REPL pane show as blank boxes on Linux.
 We are fairly sure MuxDisplay has no imgcat to hand the image to.
 Shipping a small imgcat shim with the tmux config should fix it.
@@ -39,6 +41,7 @@ Details drafted by Claude Opus 5.5.
 This was opened by a bot. Please ping @seabbs for any questions.
 ```
 
+- When seabbs directs the issue and gives a rough comment, put a cleaned-up short version of it as the first line of the body, in italics, as `*From Sam: ...*`. Keep their meaning and voice, fix typos and dictation noise, and do not add claims they did not make. Skip it if they gave no comment.
 - Write the opener as a short paragraph in plain language, as short as it can be while still getting the reader up to speed. Say what goes wrong, what we think causes it and what we would do.
 - Describe the problem as the symptom a person sees, not the code.
 - Say how sure you are of the cause. Write "we do not know why yet" rather than guess.

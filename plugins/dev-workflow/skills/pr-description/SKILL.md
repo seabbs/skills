@@ -8,6 +8,8 @@ Based on https://simonwillison.net/2026/Nov/9/details-summary/.
 For issues, use `issue-description`.
 
 ```markdown
+*From Sam: Plots in the Julia REPL pane are blank on Linux, so I asked for a shim.*
+
 **This is entirely from an agent so do not review until I have pinged for review as I will do a first pass**
 
 This PR closes #12, where plots in the Julia REPL pane showed as blank boxes on Linux.
@@ -45,6 +47,12 @@ This was opened by a bot. Please ping @seabbs for any questions.
 - Start with a scan layer, one line per change. A reader should be able to stop there.
 - Then give one nested `<details>` per topic, in the same order, for the deep detail. This covers design, edge cases, test detail, limits, follow-ups and other links.
 - Use two levels at most. A small PR skips the nested blocks.
+
+## Sam's note
+
+- When seabbs directs the PR and gives a rough comment, put a cleaned-up short version of it as the first line of the body, in italics, as `*From Sam: ...*`.
+- Keep their meaning and voice. Fix typos and dictation noise, and do not add claims they did not make.
+- It sits above the agent notice, the opener and the `<details>` block. Skip it if they gave no comment.
 
 ## Opener
 
