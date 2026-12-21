@@ -65,7 +65,7 @@ sshare -U                                       # your fair-share standing
 
 ### Another user's jobs
 
-Slurm shows every user job metadata, so these are normal read-only queries:
+Slurm shows every user's job metadata, so these are normal read-only queries:
 
 ```bash
 squeue -u USER -o "%i|%j|%T|%P|%M|%l|%R|%V|%Z"   # adds submit time and work dir
@@ -139,7 +139,7 @@ Queue the whole piece of work at once and let Slurm pace it, rather than watchin
 
 When a workflow manager such as Snakemake or Nextflow submits the jobs, keep the queueing in its profile rather than in hand-written arrays.
 Its DAG already orders stages, and hand-written arrays bypass its retries, resource scaling and records.
-The Snakemake Slurm executor submits one `sbatch` per job, with no arrays.
+The Snakemake Slurm executor submits one `sbatch` per job by default, not arrays.
 Its equivalents are `jobs` (the throttle), `max-jobs-per-timespan`, `group-components` (bundling short jobs) and per-rule `runtime` limits.
 Split a long rule into shorter rules where the work has natural checkpoints, so the DAG holds the checkpoints and a failure reruns only one part.
 
