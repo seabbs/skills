@@ -63,6 +63,33 @@ sprio --me                                      # why your pending jobs have the
 sshare -U                                       # your fair-share standing
 ```
 
+### Another user's jobs
+
+Slurm shows every user job metadata, so these are normal read-only queries:
+
+```bash
+squeue -u USER -o "%i|%j|%T|%P|%M|%l|%R|%V|%Z"   # adds submit time and work dir
+scontrol show job JOBID                         # submit command and script path
+getent passwd USER                              # the account's full name
+```
+
+Stop at job metadata.
+Do not list or read files in another user's home or work directories, even when permissions allow it.
+
+### Your limits
+
+Check what Slurm enforces before choosing how many jobs to queue:
+
+```bash
+sacctmgr -nP show assoc user=$USER format=User,Account,Partition,MaxJobs,MaxSubmit,GrpTRES,MaxTRES,QOS
+sacctmgr -nP show qos format=Name,MaxJobsPU,MaxSubmitPU,MaxTRESPU%40,MaxWall
+scontrol show partition | grep -E 'PartitionName|QoS|MaxTime'
+scontrol show config | grep -iE 'MaxArraySize|MaxJobCount'
+```
+
+Empty fields mean no limit is set.
+A cap written in a profile or a README may be a courtesy rather than an enforced limit, so say which it is.
+
 ### What is on the GPUs
 
 GPU partitions and types come from GRES:
@@ -95,6 +122,23 @@ Monitoring and `--test-only` need no sign-off.
 - Bundle many short tasks into one job or an array (`--array=1-100%10`). Do not submit thousands of jobs that run for under a minute.
 - Fill one node before asking for more. Use the fewest nodes the work needs.
 - Make long jobs checkpoint and resume, so a time limit or pre-emption loses little.
+
+### Queueing
+
+Queue the whole piece of work at once and let Slurm pace it, rather than watching and submitting stage by stage.
+
+- Throttle an array with `%N` (`--array=1-100%40`). All tasks wait under one job id, at most N run, and a finished task's slot goes to the next at once. One `scancel` stops them all.
+- Chain stages with dependencies: `sbatch --parsable` gives the id, and the next stage takes `--dependency=afterok:ID` (or `afterany` for clean-up that must run either way). A small gate job between two arrays can check the first stage's outputs before the second starts.
+- Prefer tasks of minutes to a few hours over one long job. Short tasks backfill into gaps, and a failure or pre-emption loses one task. Each task boundary is a natural checkpoint.
+- A long job that must hold a GPU still checkpoints and resumes in parts below the partition's time limit.
+
+### Under a workflow manager
+
+When a workflow manager such as Snakemake or Nextflow submits the jobs, keep the queueing in its profile rather than in hand-written arrays.
+Its DAG already orders stages, and hand-written arrays bypass its retries, resource scaling and records.
+The Snakemake Slurm executor submits one `sbatch` per job, with no arrays.
+Its equivalents are `jobs` (the throttle), `max-jobs-per-timespan`, `group-components` (bundling short jobs) and per-rule `runtime` limits.
+Split a long rule into shorter rules where the work has natural checkpoints, so the DAG holds the checkpoints and a failure reruns only one part.
 - Install software into the user's space: modules (`module avail`), uv or conda environments, or Apptainer/Singularity images built elsewhere.
 - Reuse what the site provides. Before building anything, check what a loaded module already ships (for R, `installed.packages(.Library)`; for Python, `pip list`) and install only what is missing.
 - Compute nodes may have no internet. Download sources on the login node, then compile them in a small job, since builds are heavy work.
