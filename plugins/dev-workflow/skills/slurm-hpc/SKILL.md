@@ -122,6 +122,9 @@ Monitoring and `--test-only` need no sign-off.
 - Bundle many short tasks into one job or an array (`--array=1-100%10`). Do not submit thousands of jobs that run for under a minute.
 - Fill one node before asking for more. Use the fewest nodes the work needs.
 - Make long jobs checkpoint and resume, so a time limit or pre-emption loses little.
+- Install software into the user's space: modules (`module avail`), uv or conda environments, or Apptainer/Singularity images built elsewhere.
+- Reuse what the site provides. Before building anything, check what a loaded module already ships (for R, `installed.packages(.Library)`; for Python, `pip list`) and install only what is missing.
+- Compute nodes may have no internet. Download sources on the login node, then compile them in a small job, since builds are heavy work.
 
 ### Queueing
 
@@ -139,9 +142,6 @@ Its DAG already orders stages, and hand-written arrays bypass its retries, resou
 The Snakemake Slurm executor submits one `sbatch` per job, with no arrays.
 Its equivalents are `jobs` (the throttle), `max-jobs-per-timespan`, `group-components` (bundling short jobs) and per-rule `runtime` limits.
 Split a long rule into shorter rules where the work has natural checkpoints, so the DAG holds the checkpoints and a failure reruns only one part.
-- Install software into the user's space: modules (`module avail`), uv or conda environments, or Apptainer/Singularity images built elsewhere.
-- Reuse what the site provides. Before building anything, check what a loaded module already ships (for R, `installed.packages(.Library)`; for Python, `pip list`) and install only what is missing.
-- Compute nodes may have no internet. Download sources on the login node, then compile them in a small job, since builds are heavy work.
 
 ## Before the first job
 
